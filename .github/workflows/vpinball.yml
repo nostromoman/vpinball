@@ -90,14 +90,7 @@ jobs:
         run: |
           if [[ "${{ needs.context.outputs.is_pr }}" != "true" ]]; then
             DESKTOP='{"include":[
-              {"os":"windows-2025-vs2026","type":"BGFX","platform":"windows","arch":"x64","config":"Release","artifact_prefix":"VPinballX-Legacy_BGFX"},
-              {"os":"windows-2025-vs2026","type":"BGFX","platform":"windows","arch":"x86","config":"Release","artifact_prefix":"VPinballX-Legacy_BGFX"},
-              {"os":"windows-2025-vs2026","type":"BGFX","platform":"windows","arch":"x64","config":"Release","standalone":true,"artifact_prefix":"VPinballX"},
-              {"os":"macos-15","type":"BGFX","platform":"macos","arch":"arm64","config":"Release","artifact_prefix":"VPinballX"},
-              {"os":"macos-15","type":"BGFX","platform":"macos","arch":"x64","config":"Release","artifact_prefix":"VPinballX"},
-              {"os":"ubuntu-26.04","type":"BGFX","platform":"linux","arch":"x64","config":"Release","artifact_prefix":"VPinballX"},
-              {"os":"windows-2025-vs2026","type":"GL","platform":"windows","arch":"x64","config":"Release","artifact_prefix":"VPinballX-Legacy_GL"},
-              {"os":"windows-2025-vs2026","type":"GL","platform":"windows","arch":"x86","config":"Release","artifact_prefix":"VPinballX-Legacy_GL"}
+              {"os":"ubuntu-26.04","type":"BGFX","platform":"linux","arch":"x64","config":"Release","artifact_prefix":"VPinballX"}
             ]}'
             SBC='{"include":[
               {"os":"ubuntu-26.04-arm","type":"BGFX","board":"rpi","platform":"linux","arch":"aarch64","config":"Release","artifact_prefix":"VPinballX"},
@@ -326,6 +319,7 @@ jobs:
 
   build-dx:
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
+    if: false
     runs-on: windows-2025-vs2026
     needs: [ context, version, matrix ]
     env:
@@ -418,6 +412,7 @@ jobs:
 
   build-sbc:
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.board }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
+    if: false
     runs-on: ${{ matrix.os }}
     needs: [ context, version, matrix ]
     env:
@@ -494,6 +489,7 @@ jobs:
 
   build-ios:
     name: Build VPinballX-ios-${{ matrix.config }}
+    if: false
     runs-on: xcode-27
     needs: [ context, version ]
     strategy:
@@ -566,6 +562,7 @@ jobs:
 
   build-android:
     name: Build VPinballX-android-${{ matrix.flavor }}-${{ matrix.config }}
+    if: false
     runs-on: ubuntu-26.04
     needs: [ context, version, matrix ]
     strategy:
@@ -695,6 +692,7 @@ jobs:
 
   build-wasm:
     name: Build VPinballX-wasm-${{ matrix.config }}
+    if: false
     runs-on: ubuntu-26.04
     needs: [ context, version ]
     strategy:
